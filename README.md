@@ -76,9 +76,36 @@
             background: linear-gradient(90deg, #000080, #1084d0);
             color: white;
         }
+
+        /* Enhanced Hint Boxes */
+        .hint-box {
+            background: #000040;
+            border: 2px solid #000080;
+            box-shadow: inset 1px 1px 2px #000000;
+            transition: all 0.2s ease;
+        }
+
+        .hint-box:hover {
+            background: #000070;
+            border-color: #ffff00;
+        }
+
+        .hint-completed {
+            background: #1e3a1e !important;
+            border-color: #2e602e !important;
+            opacity: 0.85;
+        }
+
+        /* Row/Col Highlighting on Hover */
+        .row-hover {
+            background-color: #dbeafe !important;
+        }
+        .col-hover {
+            background-color: #dbeafe !important;
+        }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4">
 
     <!-- MAIN WINDOW CONTAINER -->
     <div class="win-panel-outset w-full max-w-2xl p-1">
@@ -86,8 +113,8 @@
         <!-- WINDOW TITLE BAR -->
         <div class="title-bar px-2 py-1 flex justify-between items-center font-bold text-sm mb-2">
             <div class="flex items-center gap-2">
-                <i class="fa-solid fa-pen-to-square text-yellow-300"></i>
-                <span>MINESWEEPER REMASTERED v2.5.exe</span>
+                <i class="fa-solid fa-calculator text-yellow-300"></i>
+                <span>MINESWEEPER REMASTERED v3.1.exe</span>
             </div>
             <div class="flex gap-1">
                 <button class="w-4 h-4 bg-slate-300 text-black text-xs font-black leading-none border border-black flex items-center justify-center">_</button>
@@ -96,14 +123,14 @@
         </div>
 
         <!-- APP CONTENT AREA -->
-        <div class="p-3">
+        <div class="p-2 sm:p-3">
 
             <!-- 1. START MENU SCREEN -->
             <div id="start-menu-screen" class="flex flex-col items-center py-6 px-4">
                 <div class="text-center mb-6">
-                    <h1 class="text-3xl font-black text-black tracking-wider mb-1">MINESWEEPER REMASTERED</h1>
+                    <h1 class="text-2xl sm:text-3xl font-black text-black tracking-wider mb-1">MINESWEEPER REMASTERED</h1>
                     <p class="text-xs text-blue-900 font-bold bg-yellow-200 px-2 py-1 inline-block border border-black">
-                        100% 논리추론 + 필기 노트 지원
+                        100% 논리추론 + 필기 노트 + 직관적 힌트
                     </p>
                 </div>
 
@@ -184,13 +211,29 @@
                     </button>
                 </div>
 
+                <!-- HINT LEGEND & EXPLANATION BANNER -->
+                <div class="w-full win-panel-inset bg-slate-200 p-2 mb-3 text-[11px] flex flex-wrap items-center justify-around gap-2 font-bold text-slate-800 border-b border-slate-400">
+                    <span class="text-blue-900 flex items-center gap-1">
+                        <span class="bg-yellow-300 text-black px-1 border border-black font-extrabold digital-font text-sm">SUM</span>
+                        안전한 숫자들의 합
+                    </span>
+                    <span class="text-emerald-800 flex items-center gap-1">
+                        <span class="bg-emerald-700 text-white px-1 text-[10px] rounded"># N</span>
+                        안전칸 수
+                    </span>
+                    <span class="text-red-800 flex items-center gap-1">
+                        <span class="bg-red-700 text-white px-1 text-[10px] rounded">B N</span>
+                        폭탄 수
+                    </span>
+                </div>
+
                 <!-- BOARD GRID WRAPPER -->
-                <div class="win-panel-inset p-3 bg-slate-300 flex justify-center items-center overflow-x-auto w-full">
-                    <div id="grid-board" class="grid gap-1"></div>
+                <div class="win-panel-inset p-2 sm:p-3 bg-slate-300 flex justify-center items-center overflow-x-auto w-full">
+                    <div id="grid-board" class="grid gap-1.5"></div>
                 </div>
 
                 <div class="mt-3 text-[11px] text-slate-800 text-center font-bold bg-yellow-100 p-1.5 border border-black w-full">
-                    💡 힌트: <span class="text-blue-900">[합계]</span> (숫자개수 / 💣폭탄개수) | 셀을 <strong>우클릭</strong>하면 메모창이 열립니다.
+                    💡 힌트 칸에 마우스를 올리면 해당 행/열이 하이라이트됩니다. (우클릭: 필기 메모)
                 </div>
             </div>
 
@@ -238,8 +281,8 @@
                 - 셀을 <strong>우클릭</strong>하면 메모 레이어가 열려 추측되는 수(1~9)나 💣(폭탄)을 메모해둘 수 있습니다.<br>
                 - 상단의 <strong>[노트 모드]</strong>를 ON하면 클릭만으로 빠르게 노트 모달을 띄울 수 있습니다.</p>
                 <hr class="border-slate-300">
-                <p><strong>1. 💣0 (폭탄 0개) 발견 시:</strong><br>해당 줄의 모든 칸은 안전합니다. 클릭해서 전부 열어주세요!</p>
-                <p><strong>2. 숫자 0개 발견 시:</strong><br>해당 줄의 모든 칸은 폭탄입니다. 노트에 💣를 적어두세요.</p>
+                <p><strong>1. B0 (폭탄 0개) 발견 시:</strong><br>해당 줄의 모든 칸은 안전합니다. 클릭해서 전부 열어주세요!</p>
+                <p><strong>2. #0 (숫자 0개) 발견 시:</strong><br>해당 줄의 모든 칸은 폭탄입니다. 노트에 💣를 적어두세요.</p>
                 <p><strong>3. 교차 지점 계산:</strong><br>가로 세로 힌트가 겹치는 칸을 추론하여 필기해두면 복잡한 문제도 쉽게 풀 수 있습니다.</p>
             </div>
             <div class="p-2 flex justify-end">
@@ -473,6 +516,7 @@
             let sum = 0;
             let safeCount = 0;
             let mineCount = 0;
+            let revealedSafeCount = 0;
 
             for (let c = 0; c < size; c++) {
                 if (board[r][c].value === 'X') {
@@ -480,15 +524,18 @@
                 } else {
                     sum += board[r][c].value;
                     safeCount++;
+                    if (board[r][c].revealed) revealedSafeCount++;
                 }
             }
-            return { sum, safeCount, mineCount };
+            const isCompleted = (revealedSafeCount === safeCount);
+            return { sum, safeCount, mineCount, isCompleted };
         }
 
         function getColInfo(c) {
             let sum = 0;
             let safeCount = 0;
             let mineCount = 0;
+            let revealedSafeCount = 0;
 
             for (let r = 0; r < size; r++) {
                 if (board[r][c].value === 'X') {
@@ -496,9 +543,32 @@
                 } else {
                     sum += board[r][c].value;
                     safeCount++;
+                    if (board[r][c].revealed) revealedSafeCount++;
                 }
             }
-            return { sum, safeCount, mineCount };
+            const isCompleted = (revealedSafeCount === safeCount);
+            return { sum, safeCount, mineCount, isCompleted };
+        }
+
+        // Hover Effect Functions for Rows/Cols
+        function highlightRow(r, enable) {
+            for (let c = 0; c < size; c++) {
+                const cellEl = document.getElementById(`cell-${r}-${c}`);
+                if (cellEl) {
+                    if (enable) cellEl.classList.add('row-hover');
+                    else cellEl.classList.remove('row-hover');
+                }
+            }
+        }
+
+        function highlightCol(c, enable) {
+            for (let r = 0; r < size; r++) {
+                const cellEl = document.getElementById(`cell-${r}-${c}`);
+                if (cellEl) {
+                    if (enable) cellEl.classList.add('col-hover');
+                    else cellEl.classList.remove('col-hover');
+                }
+            }
         }
 
         function renderGrid() {
@@ -511,13 +581,14 @@
                 for (let c = 0; c < size; c++) {
                     const cell = board[r][c];
                     const btn = document.createElement('button');
+                    btn.id = `cell-${r}-${c}`;
                     
-                    let cellClasses = "w-10 h-10 sm:w-12 sm:h-12 font-bold text-sm sm:text-base flex items-center justify-center relative ";
+                    let cellClasses = "w-11 h-11 sm:w-14 sm:h-14 font-bold text-base sm:text-lg flex items-center justify-center relative transition-colors ";
 
                     if (cell.revealed) {
                         cellClasses += "cell-revealed ";
                         if (cell.value === 'X') {
-                            btn.innerHTML = `<span class="text-red-600 font-black">💣</span>`;
+                            btn.innerHTML = `<span class="text-red-600 font-black text-lg">💣</span>`;
                             cellClasses += "bg-red-200";
                         } else {
                             btn.textContent = cell.value;
@@ -529,9 +600,9 @@
                         if (cell.note) {
                             const noteSpan = document.createElement('span');
                             if (cell.note === '💣') {
-                                noteSpan.className = "text-xs text-red-600 font-bold";
+                                noteSpan.className = "text-sm text-red-600 font-bold";
                             } else {
-                                noteSpan.className = "text-[11px] text-purple-800 font-black bg-yellow-200 px-1 border border-amber-400 rounded-sm";
+                                noteSpan.className = "text-xs text-purple-900 font-black bg-yellow-200 px-1 border border-amber-400 rounded-sm shadow-sm";
                             }
                             noteSpan.textContent = cell.note;
                             btn.appendChild(noteSpan);
@@ -556,33 +627,65 @@
                     gridBoard.appendChild(btn);
                 }
 
-                // Row Hint Box (Right Edge)
+                // Enhanced Row Hint Box (Right Edge)
                 const info = getRowInfo(r);
                 const rowHint = document.createElement('div');
-                rowHint.className = "w-10 h-10 sm:w-12 sm:h-12 win-panel-inset bg-blue-950 text-white leading-none p-0.5 flex flex-col items-center justify-center text-[10px] sm:text-xs font-bold";
+                
+                let rowHintClasses = "w-11 h-11 sm:w-14 sm:h-14 hint-box rounded-sm text-white p-0.5 flex flex-col items-center justify-between cursor-help ";
+                if (info.isCompleted) rowHintClasses += "hint-completed ";
+
+                rowHint.className = rowHintClasses;
                 rowHint.innerHTML = `
-                    <span class="text-yellow-300 text-sm digital-font font-bold">${info.sum}</span>
-                    <span class="text-[9px] text-slate-300">(${info.safeCount}/💣${info.mineCount})</span>
+                    <div class="w-full flex justify-between items-center px-1 text-[9px] text-slate-300 font-bold border-b border-blue-800/80">
+                        <span>행${r+1}</span>
+                        ${info.isCompleted ? '<span class="text-emerald-400">✔</span>' : ''}
+                    </div>
+                    <span class="text-yellow-300 text-lg sm:text-xl digital-font font-bold leading-none tracking-wider">${info.sum}</span>
+                    <div class="flex gap-1 text-[9px] sm:text-[10px] font-bold leading-none mb-0.5">
+                        <span class="bg-emerald-800 text-emerald-200 px-1 rounded">#${info.safeCount}</span>
+                        <span class="bg-red-800 text-red-200 px-1 rounded">B${info.mineCount}</span>
+                    </div>
                 `;
+
+                // Hover Effects for Row
+                rowHint.addEventListener('mouseenter', () => highlightRow(r, true));
+                rowHint.addEventListener('mouseleave', () => highlightRow(r, false));
+
                 gridBoard.appendChild(rowHint);
             }
 
-            // Col Hint Box (Bottom Row)
+            // Enhanced Col Hint Box (Bottom Row)
             for (let c = 0; c < size; c++) {
                 const info = getColInfo(c);
                 const colHint = document.createElement('div');
-                colHint.className = "w-10 h-10 sm:w-12 sm:h-12 win-panel-inset bg-blue-950 text-white leading-none p-0.5 flex flex-col items-center justify-center text-[10px] sm:text-xs font-bold";
+                
+                let colHintClasses = "w-11 h-11 sm:w-14 sm:h-14 hint-box rounded-sm text-white p-0.5 flex flex-col items-center justify-between cursor-help ";
+                if (info.isCompleted) colHintClasses += "hint-completed ";
+
+                colHint.className = colHintClasses;
                 colHint.innerHTML = `
-                    <span class="text-yellow-300 text-sm digital-font font-bold">${info.sum}</span>
-                    <span class="text-[9px] text-slate-300">(${info.safeCount}/💣${info.mineCount})</span>
+                    <div class="w-full flex justify-between items-center px-1 text-[9px] text-slate-300 font-bold border-b border-blue-800/80">
+                        <span>열${c+1}</span>
+                        ${info.isCompleted ? '<span class="text-emerald-400">✔</span>' : ''}
+                    </div>
+                    <span class="text-yellow-300 text-lg sm:text-xl digital-font font-bold leading-none tracking-wider">${info.sum}</span>
+                    <div class="flex gap-1 text-[9px] sm:text-[10px] font-bold leading-none mb-0.5">
+                        <span class="bg-emerald-800 text-emerald-200 px-1 rounded">#${info.safeCount}</span>
+                        <span class="bg-red-800 text-red-200 px-1 rounded">B${info.mineCount}</span>
+                    </div>
                 `;
+
+                // Hover Effects for Column
+                colHint.addEventListener('mouseenter', () => highlightCol(c, true));
+                colHint.addEventListener('mouseleave', () => highlightCol(c, false));
+
                 gridBoard.appendChild(colHint);
             }
 
             // Corner Blank Cell
             const corner = document.createElement('div');
-            corner.className = "w-10 h-10 sm:w-12 sm:h-12 win-panel-outset flex items-center justify-center text-slate-500 text-xs";
-            corner.innerHTML = `<i class="fa-solid fa-calculator"></i>`;
+            corner.className = "w-11 h-11 sm:w-14 sm:h-14 win-panel-outset flex flex-col items-center justify-center text-slate-600 text-[10px] font-bold";
+            corner.innerHTML = `<i class="fa-solid fa-calculator text-base mb-0.5"></i><span>HINT</span>`;
             gridBoard.appendChild(corner);
         }
 
